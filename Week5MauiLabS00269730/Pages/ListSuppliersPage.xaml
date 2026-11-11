@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:data="clr-namespace:ProductModel2026;assembly=ProductModel2026"
+             x:Class="Week5MauiLabS00269730.Pages.ListSuppliersPage"
+             Title="Supplier List">
+    <!--Data binding done code behind in constructor-->
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <Label Text="Supplier List" FontSize="Large" HorizontalOptions="Center" />
+            <CollectionView ItemsSource="{Binding Suppliers}"
+                            SelectionMode="Single"
+                            SelectionChanged="OnCollectionViewSelectionChanged"
+                            HeightRequest="150">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="data:Supplier">
+                        <Grid ColumnDefinitions="40,*" Padding="5">
+                            <Label Grid.Column="0" Text="{Binding SupplierID}" FontAttributes="Bold" />
+                            <Label Grid.Column="1" Text="{Binding SupplierName}" FontAttributes="Bold" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Supplier Product List" FontSize="Large" HorizontalOptions="Center" />
+            <Label Text="{Binding SelectedSupplier.SupplierName}" HorizontalOptions="Center" />
+            <CollectionView ItemsSource="{Binding SupplierProducts}"
+                            SelectionMode="None"
+                            HeightRequest="150">
+                <CollectionView.Header>
+                    <Grid ColumnDefinitions="*,2*,*,*" BackgroundColor="LightGray" Padding="5">
+                        <Label Grid.Column="0" Text="Product ID" FontAttributes="Bold" />
+                        <Label Grid.Column="1" Text="Description" FontAttributes="Bold" />
+                        <Label Grid.Column="2" Text="Unit Price" FontAttributes="Bold" />
+                        <Label Grid.Column="3" Text="Qty in Stock" FontAttributes="Bold" />
+                    </Grid>
+                </CollectionView.Header>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="data:Product">
+                        <Grid ColumnDefinitions="*,2*,*,*" Padding="5">
+                            <Label Grid.Column="0" Text="{Binding ProductID}" />
+                            <Label Grid.Column="1" Text="{Binding Description}" />
+                            <Label Grid.Column="2" Text="{Binding UnitPrice}" />
+                            <Label Grid.Column="3" Text="{Binding QuantityInStock}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                <Button Text="Add New Supplier" Command="{Binding AddSupplierCommand}" />
+                <Button Text="Add New Product" Command="{Binding AddProductCommand}" />
+            </HorizontalStackLayout>
+
+            <BoxView HeightRequest="2" Color="Gray" Margin="0,10" />
+
+            <!-- hidden until Add New Supplier is clicked -->
+            <StackLayout x:Name="AddSupplierPanel" IsVisible="{Binding AddingSupplier}" Spacing="5">
+                <Label Text="Add Supplier" FontSize="Medium" FontAttributes="Bold" />
+                <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="5">
+                    <Label Grid.Row="0" Grid.Column="0" Text="Supplier Name" VerticalOptions="Center" />
+                    <Entry Grid.Row="0" Grid.Column="1" Text="{Binding NewSupplier.SupplierName}" Placeholder="Supplier Name" />
+                    <Label Grid.Row="1" Grid.Column="0" Text="Address Line 1" VerticalOptions="Center" />
+                    <Entry Grid.Row="1" Grid.Column="1" Text="{Binding NewSupplier.SupplierAddressLine1}" Placeholder="SupplierAddressLine1" />
+                    <Label Grid.Row="2" Grid.Column="0" Text="Address Line 2" VerticalOptions="Center" />
+                    <Entry Grid.Row="2" Grid.Column="1" Text="{Binding NewSupplier.SupplierAddressLine2}" Placeholder="SupplierAddressLine2" />
+                </Grid>
+                <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                    <Button Text="Cancel" Command="{Binding CancelAddSupplierCommand}" BackgroundColor="Gray" />
+                    <Button Text="Save" Command="{Binding SaveSupplierCommand}" />
+                </HorizontalStackLayout>
+            </StackLayout>
+
+            <!-- hidden until Add New Product is clicked -->
+            <StackLayout x:Name="AddSupplierProductPanel" IsVisible="{Binding AddingProduct}" Spacing="5">
+                <Label Text="{Binding SelectedSupplier.SupplierName, StringFormat='Add Product for {0}'}" FontSize="Medium" FontAttributes="Bold" />
+                <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="5">
+                    <Label Grid.Row="0" Grid.Column="0" Text="Description" VerticalOptions="Center" />
+                    <Entry Grid.Row="0" Grid.Column="1" Text="{Binding NewProduct.Description}" Placeholder="Description" />
+                    <Label Grid.Row="1" Grid.Column="0" Text="Unit Price" VerticalOptions="Center" />
+                    <Entry Grid.Row="1" Grid.Column="1" Text="{Binding NewProduct.UnitPrice}" Keyboard="Numeric" />
+                    <Label Grid.Row="2" Grid.Column="0" Text="Qty in Stock" VerticalOptions="Center" />
+                    <Entry Grid.Row="2" Grid.Column="1" Text="{Binding NewProduct.QuantityInStock}" Keyboard="Numeric" />
+                    <Label Grid.Row="3" Grid.Column="0" Text="Category" VerticalOptions="Center" />
+                    <Picker Grid.Row="3" Grid.Column="1"
+                            ItemsSource="{Binding Categories}"
+                            ItemDisplayBinding="{Binding Description}"
+                            SelectedItem="{Binding NewProductCategory}" />
+                    <Label Grid.Row="4" Grid.Column="0" Text="First Issued" VerticalOptions="Center" />
+                    <DatePicker Grid.Row="4" Grid.Column="1" Date="{Binding NewProduct.dateFirstIssued}" />
+                </Grid>
+                <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                    <Button Text="Cancel" Command="{Binding CancelAddProductCommand}" BackgroundColor="Gray" />
+                    <Button Text="Save" Command="{Binding SaveProductCommand}" />
+                </HorizontalStackLayout>
+            </StackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

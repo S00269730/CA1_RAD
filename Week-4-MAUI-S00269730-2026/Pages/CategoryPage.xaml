@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sql_lite_EF9_Maui_sample_2026.Pages.CategoryPage"
+             xmlns:local="clr-namespace:Sql_lite_EF9_Maui_sample_2026.ViewModels"
+             Title="Category Page"
+             xmlns:data="clr-namespace:ProductModel2026;assembly=ProductModel2026"
+             >
+    <!--Create Styles for consitancy in controls-->
+
+   <ContentPage.Resources>
+        <Style x:Key="HeaderLabelStyle" TargetType="Element">
+            <Setter Property="Label.Margin" Value="10" />
+            <Setter Property="Label.FontSize" Value="Large"/>
+           <Setter Property="Label.BackgroundColor" Value="Black" />
+            <Setter Property="Label.TextColor" Value="WhiteSmoke" />
+        </Style>
+
+    </ContentPage.Resources>
+    <!--Data binding done code behind in constructor-->
+    <VerticalStackLayout
+        BackgroundColor="Wheat">
+
+        <Label Style="{StaticResource HeaderLabelStyle}"
+            Text="Category Products for"
+            VerticalOptions="Center"
+            HorizontalOptions="Center" />
+
+        <Label Text="{Binding CurrentCategory.Description}"
+               Style="{StaticResource HeaderLabelStyle}"
+               VerticalOptions="Center"
+            HorizontalOptions="Center" >
+        </Label>
+        <HorizontalStackLayout
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center">
+            <Label Style="{StaticResource HeaderLabelStyle}"
+                   Text="Number of Products in this category "
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+               Margin="5">
+        </Label>
+            <Label Style="{StaticResource HeaderLabelStyle}"
+                   Text="{Binding CurrentCategory.Products.Count}"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+                   Margin="5">
+        </Label>
+        </HorizontalStackLayout>
+
+        <CollectionView ItemsSource="{Binding CategoryProducts}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnCollectionViewSelectionChanged"
+                        Margin="20">
+            <CollectionView.Header>
+                <Grid ColumnDefinitions="*,2*,*,*" BackgroundColor="LightGray" Padding="10">
+                    <Label Grid.Column="0" Text="Product ID" FontAttributes="Bold" />
+                    <Label Grid.Column="1" Text="Description" FontAttributes="Bold" />
+                    <Label Grid.Column="2" Text="Qty in Stock" FontAttributes="Bold" />
+                    <Label Grid.Column="3" Text="Unit Price" FontAttributes="Bold" />
+                </Grid>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="data:Product">
+                    <Grid ColumnDefinitions="*,2*,*,*" Padding="10">
+                        <Label Grid.Column="0" Text="{Binding ProductID}" />
+                        <Label Grid.Column="1" Text="{Binding Description}" />
+                        <Label Grid.Column="2" Text="{Binding QuantityInStock}" />
+                        <Label Grid.Column="3" Text="{Binding UnitPrice}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

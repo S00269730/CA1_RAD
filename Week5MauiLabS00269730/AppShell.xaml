@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Week5MauiLabS00269730.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Week5MauiLabS00269730"
+    xmlns:pages="clr-namespace:Week5MauiLabS00269730.Pages"
+    xmlns:sys="clr-namespace:System;assembly=netstandard"
+    Title="Week5MauiLabS00269730"
+    Shell.FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="{StaticResource Primary}"
+    FlyoutWidth="270">
+
+    <Shell.Resources>
+        <Style x:Key="MyPageStyle" TargetType="Element">
+            <Setter Property="Shell.BackgroundColor" Value="CadetBlue" />
+            <Setter Property="Shell.TitleColor" Value="WhiteSmoke" />
+        </Style>
+    </Shell.Resources>
+
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid WidthRequest="270" ColumnDefinitions="0.2*,0.8*">
+                <Image Grid.Column="0" Source="goldstar.png"
+                       Margin="5"
+                       HeightRequest="45" />
+                <Label Grid.Column="1"
+                       Margin="15"
+                       Text="{Binding Title}"
+                       TextColor="White"
+                       FontAttributes="Italic"
+                       VerticalTextAlignment="Start" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <Shell.FlyoutFooterTemplate>
+        <DataTemplate>
+            <StackLayout>
+                <Label Text="{Binding Source={x:Static sys:DateTime.Now}, StringFormat='{0:MMMM dd, yyyy}'}"
+                       TextColor="GhostWhite"
+                       HorizontalOptions="Center" />
+            </StackLayout>
+        </DataTemplate>
+    </Shell.FlyoutFooterTemplate>
+
+    <ShellContent
+        Title="Home"
+        Style="{StaticResource MyPageStyle}"
+        ContentTemplate="{DataTemplate local:MainPage}" />
+    <ShellContent
+        Title="Supplier List"
+        Style="{StaticResource MyPageStyle}"
+        ContentTemplate="{DataTemplate pages:ListSuppliersPage}" />
+</Shell>

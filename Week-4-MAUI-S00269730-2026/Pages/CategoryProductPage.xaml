@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Sql_lite_EF9_Maui_sample_2026.Pages.CategoryProductPage"
+             Title="Category Product Page">
+    <!--Data binding done code behind in constructor-->
+    <VerticalStackLayout Padding="20" Spacing="5">
+        <Label Text="Product ID" />
+        <Entry Text="{Binding CurrentProduct.ProductID}" IsReadOnly="True" />
+
+        <Label Text="Description" />
+        <Entry Text="{Binding CurrentProduct.Description}" />
+
+        <Label Text="Unit Price" />
+        <Entry Text="{Binding CurrentProduct.UnitPrice}" Keyboard="Numeric" />
+
+        <Label Text="Quantity in Stock" />
+        <Entry Text="{Binding CurrentProduct.QuantityInStock}" Keyboard="Numeric" />
+
+        <Label Text="Date First Issued" />
+        <DatePicker Date="{Binding CurrentProduct.dateFirstIssued}" />
+
+        <HorizontalStackLayout Spacing="10" Margin="0,20,0,0">
+            <Button Text="Save changes" Command="{Binding SaveCommand}" />
+            <Button Text="Cancel" Command="{Binding CancelCommand}" BackgroundColor="Gray" />
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>
